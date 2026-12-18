@@ -7,7 +7,7 @@ import { useAuth, useCart, useTheme } from '../context/hooks.js'
 const links = [
   { label: 'Catalog', to: '/catalog' },
   { label: 'Products', to: '/' },
-  { label: 'About', href: '#about' },
+  { label: 'About', to: '/about' },
 ]
 
 function Navbar() {
@@ -27,10 +27,7 @@ function Navbar() {
   useEffect(() => {
     const updateScrollState = () => {
       const scrollPosition = window.scrollY
-      const darkText =
-        pathname === '/catalog' ||
-        pathname.startsWith('/product/') ||
-        scrollPosition >= window.innerHeight * 0.8
+      const darkText = pathname !== '/' || scrollPosition >= window.innerHeight * 0.8
 
       setIsScrolled((current) => (current === darkText ? current : darkText))
       setIsFadeHidden((current) => {
@@ -49,7 +46,7 @@ function Navbar() {
     }
   }, [pathname])
 
-  const useDarkText = pathname === '/catalog' || pathname.startsWith('/product/') || isScrolled
+  const useDarkText = pathname !== '/' || isScrolled
   const scrollHomeToTop = () => {
     if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -69,7 +66,7 @@ function Navbar() {
     <motion.nav
       aria-label="Main navigation"
       className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-4 pb-3 transition-colors duration-300 sm:px-6 md:px-10 ${
-        useDarkText ? 'text-[#1B2A22]' : 'text-[#F3EFE6]'
+        useDarkText ? 'text-[var(--ink-color)]' : 'text-[#F3EFE6]'
       }`}
       style={{
         opacity: fadeOnScroll ? fadeOpacity : 1,

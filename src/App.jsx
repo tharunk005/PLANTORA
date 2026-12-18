@@ -11,6 +11,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { useAuth } from './context/hooks.js'
+import About from './pages/About.jsx'
 import Account from './pages/Account.jsx'
 import Catalog from './pages/Catalog.jsx'
 import Login from './pages/Login.jsx'
@@ -103,6 +104,7 @@ function AppRoutes() {
       <Suspense fallback={<main className="theme-page min-h-[65vh] px-5 pt-36">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<About />} />
           <Route path="/design-system" element={<DesignSystem />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/product/:slug" element={<ProductDetail key={pathname} />} />

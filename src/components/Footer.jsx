@@ -147,6 +147,7 @@ function Footer() {
             </a>
           </div>
           <div className="flex items-center gap-5">
+            <Link className="transition-opacity hover:opacity-60" to="/about">About</Link>
             <a className="transition-opacity hover:opacity-60" href="#privacy">Privacy</a>
             <a className="transition-opacity hover:opacity-60" href="#terms">Terms</a>
           </div>

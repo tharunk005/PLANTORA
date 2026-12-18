@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, Check, Leaf, Moon, RotateCw, Sun } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Footer from '../components/Footer.jsx'
 import { useTheme } from '../context/hooks.js'
 import { products } from '../data/products.js'
 
@@ -361,20 +362,21 @@ function DesignSystem() {
   }
 
   return (
-    <main
-      className="theme-page min-h-screen"
-      style={{
-        '--page-color': theme === 'dark' ? '#141B16' : '#F3EFE6',
-        '--surface-color': theme === 'dark' ? '#1C251F' : '#FAF8F4',
-        '--ink-color': theme === 'dark' ? '#F3EFE6' : '#1B2A22',
-        '--muted-color': theme === 'dark' ? '#BDC8BE' : '#667269',
-        '--line-color': theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(27,42,34,0.05)',
-        '--card-border-color': theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
-      }}
-    >
-      <style>{responsiveGridRules}</style>
-      <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '56px 40px 112px' }}>
-        <div>
+    <>
+      <main
+        className="theme-page min-h-screen"
+        style={{
+          '--page-color': theme === 'dark' ? '#141B16' : '#F3EFE6',
+          '--surface-color': theme === 'dark' ? '#1C251F' : '#FAF8F4',
+          '--ink-color': theme === 'dark' ? '#F3EFE6' : '#1B2A22',
+          '--muted-color': theme === 'dark' ? '#BDC8BE' : '#667269',
+          '--line-color': theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(27,42,34,0.05)',
+          '--card-border-color': theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
+        }}
+      >
+        <style>{responsiveGridRules}</style>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', padding: '56px 40px 112px' }}>
+          <div>
           <header style={{ marginBottom: '72px' }}>
             <div className="flex items-center justify-between pb-4">
               <Link
@@ -409,7 +411,7 @@ function DesignSystem() {
             </div>
           </header>
 
-          <section aria-labelledby="tokens-heading" style={sectionDividerStyle}>
+            <section aria-labelledby="tokens-heading" style={sectionDividerStyle}>
             <SectionHeading
               description="A warm, grounded palette moves from soft daylight to forest-dark surfaces, with botanical tones for considered accents."
               id="tokens-heading"
@@ -443,9 +445,9 @@ function DesignSystem() {
                 {plantBackdrops.map((color) => <ColorTokenCard color={color} key={color.hex} />)}
               </div>
             </div>
-          </section>
+            </section>
 
-          <section aria-labelledby="typography-heading" style={sectionDividerStyle}>
+            <section aria-labelledby="typography-heading" style={sectionDividerStyle}>
             <SectionHeading
               description="Cormorant Garamond gives the brand its editorial character; Inter keeps details and transactions easy to scan."
               id="typography-heading"
@@ -508,9 +510,9 @@ function DesignSystem() {
                 </div>
               </article>
             </div>
-          </section>
+            </section>
 
-          <section aria-labelledby="motion-heading" style={sectionDividerStyle}>
+            <section aria-labelledby="motion-heading" style={sectionDividerStyle}>
             <SectionHeading
               description="Motion stays gentle and purposeful: reveal, sequence, and tactile feedback support the content without competing with it."
               id="motion-heading"
@@ -518,9 +520,9 @@ function DesignSystem() {
               title="Motion & micro-interactions"
             />
             <MotionShowcase reduceMotion={reduceMotion} />
-          </section>
+            </section>
 
-          <section aria-labelledby="components-heading" style={sectionDividerStyle}>
+            <section aria-labelledby="components-heading" style={sectionDividerStyle}>
             <SectionHeading
               description="A small set of repeatable patterns keeps shopping, checkout, and account moments clear and cohesive."
               id="components-heading"
@@ -528,10 +530,12 @@ function DesignSystem() {
               title="Core UI components & patterns"
             />
             <ComponentsShowcase />
-          </section>
+            </section>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+      <Footer />
+    </>
   )
 }
 
