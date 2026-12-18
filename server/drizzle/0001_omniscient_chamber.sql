@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "orders_razorpay_order_id_unique" ON "orders" USING btree ("razorpay_order_id") WHERE "orders"."razorpay_order_id" IS NOT NULL;
