@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
 import { Moon, Sun, UserRound } from 'lucide-react'
 import { useAuth, useCart, useTheme } from '../context/hooks.js'
 
 const links = [
   { label: 'Catalog', to: '/catalog' },
-  { label: 'Products', to: '/' },
   { label: 'About', to: '/about' },
 ]
 
@@ -16,23 +14,16 @@ function Navbar() {
   const { user, logout } = useAuth()
   const { itemCount, openCart } = useCart()
   const { theme, toggleTheme } = useTheme()
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isFadeHidden, setIsFadeHidden] = useState(false)
+  const [isNavbarScrolled, setIsNavbarScrolled] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const [userMenuError, setUserMenuError] = useState('')
-  const { scrollY } = useScroll()
-  const fadeOpacity = useTransform(scrollY, [0, 20, 140], [1, 1, 0])
-  const fadeOnScroll = pathname === '/catalog' || pathname.startsWith('/product/')
 
   useEffect(() => {
     const updateScrollState = () => {
       const scrollPosition = window.scrollY
-      const darkText = pathname !== '/' || scrollPosition >= window.innerHeight * 0.8
-
-      setIsScrolled((current) => (current === darkText ? current : darkText))
-      setIsFadeHidden((current) => {
-        const hidden = scrollPosition >= 138
-        return current === hidden ? current : hidden
+      setIsNavbarScrolled((current) => {
+        const scrolled = scrollPosition >= 20
+        return current === scrolled ? current : scrolled
       })
     }
 
@@ -46,7 +37,7 @@ function Navbar() {
     }
   }, [pathname])
 
-  const useDarkText = pathname !== '/' || isScrolled
+  const useDarkText = pathname !== '/' || isNavbarScrolled
   const scrollHomeToTop = () => {
     if (pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -63,14 +54,24 @@ function Navbar() {
   }
 
   return (
-    <motion.nav
+    <nav
       aria-label="Main navigation"
-      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 pt-4 pb-3 transition-colors duration-300 sm:px-6 md:px-10 ${
+      className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between border-b px-4 pt-4 pb-3 transition-all duration-300 sm:px-6 md:px-10 ${
+        isNavbarScrolled ? 'backdrop-blur-md border-black/5 dark:border-white/10' : 'border-transparent'
+      } ${
         useDarkText ? 'text-[var(--ink-color)]' : 'text-[#F3EFE6]'
       }`}
       style={{
-        opacity: fadeOnScroll ? fadeOpacity : 1,
-        pointerEvents: fadeOnScroll && isFadeHidden ? 'none' : 'auto',
+        backgroundColor: isNavbarScrolled
+          ? theme === 'dark'
+            ? 'rgba(20, 27, 22, 0.8)'
+            : 'rgba(243, 239, 230, 0.8)'
+          : 'transparent',
+        borderColor: isNavbarScrolled
+          ? theme === 'dark'
+            ? 'rgba(255, 255, 255, 0.1)'
+            : 'rgba(0, 0, 0, 0.05)'
+          : 'transparent',
       }}
     >
       <Link
@@ -82,28 +83,15 @@ function Navbar() {
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
-        {links.map(({ label, href, to }) => {
-          if (label === 'Products' && (pathname === '/' || pathname === '/catalog')) return null
-
-          return to ? (
-            <Link
-              className="whitespace-nowrap font-sans text-[11px] font-normal tracking-wide transition-opacity duration-300 hover:opacity-70 sm:text-xs md:text-sm"
-              key={label}
-              onClick={to === '/' ? scrollHomeToTop : undefined}
-              to={to}
-            >
-              {label}
-            </Link>
-          ) : (
-            <a
-              className="whitespace-nowrap font-sans text-[11px] font-normal tracking-wide transition-opacity duration-300 hover:opacity-70 sm:text-xs md:text-sm"
-              href={href}
-              key={label}
-            >
-              {label}
-            </a>
-          )
-        })}
+        {links.map(({ label, to }) => (
+          <Link
+            className="whitespace-nowrap font-sans text-[11px] font-normal tracking-wide transition-opacity duration-300 hover:opacity-70 sm:text-xs md:text-sm"
+            key={label}
+            to={to}
+          >
+            {label}
+          </Link>
+        ))}
         <button
           aria-label={`Open cart${itemCount ? `, ${itemCount} items` : ''}`}
           className="relative whitespace-nowrap font-sans text-[11px] font-normal tracking-wide transition-opacity duration-300 hover:opacity-70 sm:text-xs md:text-sm"
@@ -201,7 +189,7 @@ function Navbar() {
           )}
         </button>
       </div>
-    </motion.nav>
+    </nav>
   )
 }
 

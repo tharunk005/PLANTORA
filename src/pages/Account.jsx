@@ -140,7 +140,7 @@ function Account() {
   }
 
   return (
-    <main className="min-h-[75vh] bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
+    <main className="flex-1 bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
       <div className="mx-auto max-w-[1280px]">
         <p className="font-sans text-[10px] font-medium tracking-[0.18em] text-[#1B2A22]/55">YOUR PLANTORA</p>
         <h1 className="mt-4 font-display text-5xl font-medium sm:text-6xl">My Account</h1>

@@ -24,7 +24,7 @@ function About() {
 
   return (
     <main
-      className="theme-page min-h-[75vh] px-5 pt-32 pb-24 sm:px-8 md:px-10 md:pt-40"
+      className="theme-page flex-1 px-5 pt-32 pb-24 sm:px-8 md:px-10 md:pt-40"
       style={{
         '--page-color': theme === 'dark' ? '#141B16' : '#F3EFE6',
         '--surface-color': theme === 'dark' ? '#1C251F' : '#FAF8F4',

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, Check, Leaf, Moon, RotateCw, Sun } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Footer from '../components/Footer.jsx'
 import { useTheme } from '../context/hooks.js'
 import { products } from '../data/products.js'
 
@@ -362,9 +361,8 @@ function DesignSystem() {
   }
 
   return (
-    <>
       <main
-        className="theme-page min-h-screen"
+        className="theme-page flex-1"
         style={{
           '--page-color': theme === 'dark' ? '#141B16' : '#F3EFE6',
           '--surface-color': theme === 'dark' ? '#1C251F' : '#FAF8F4',
@@ -534,8 +532,6 @@ function DesignSystem() {
           </div>
         </div>
       </main>
-      <Footer />
-    </>
   )
 }
 

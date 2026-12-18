@@ -37,7 +37,7 @@ function HomePage() {
   const overlayOpacity = reduceMotion ? 0 : scrollOverlayOpacity
 
   return (
-    <main className="relative min-h-screen font-sans">
+    <main className="relative flex-1 font-sans">
       <section ref={transitionRef} className="relative h-[500vh] w-full">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           <motion.div
@@ -79,7 +79,7 @@ function ScrollToTop() {
 function RequireUser({ children }) {
   const { user, isLoading } = useAuth()
   if (isLoading) {
-    return <main className="theme-page min-h-[65vh] px-5 pt-36">Checking your account…</main>
+    return <main className="theme-page flex-1 px-5 pt-36">Checking your account…</main>
   }
   return user ? children : <Navigate replace to="/login" />
 }
@@ -87,7 +87,7 @@ function RequireUser({ children }) {
 function RequireAdmin({ children }) {
   const { user, isLoading } = useAuth()
   if (isLoading) {
-    return <main className="theme-page min-h-[65vh] px-5 pt-36">Checking your account…</main>
+    return <main className="theme-page flex-1 px-5 pt-36">Checking your account…</main>
   }
   if (!user) return <Navigate replace to="/login" />
   return user.role === 'admin' ? children : <Navigate replace to="/account" />
@@ -98,10 +98,10 @@ function AppRoutes() {
   const isDesignSystem = pathname === '/design-system'
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <ScrollToTop />
       {!isDesignSystem && <Navbar />}
-      <Suspense fallback={<main className="theme-page min-h-[65vh] px-5 pt-36">Loading page…</main>}>
+      <Suspense fallback={<main className="theme-page flex-1 px-5 pt-36">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
@@ -115,9 +115,9 @@ function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      {!isDesignSystem && <Footer />}
+      <Footer />
       {!isDesignSystem && <CartDrawer />}
-    </>
+    </div>
   )
 }
 

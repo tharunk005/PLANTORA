@@ -125,7 +125,7 @@ function Catalog() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F3EFE6] px-5 pt-[12.5rem] pb-20 text-[#1B2A22] sm:px-8 md:px-10">
+    <main className="flex-1 bg-[#F3EFE6] px-5 pt-[12.5rem] pb-20 text-[#1B2A22] sm:px-8 md:px-10">
       <div className="mx-auto max-w-[1480px]">
         <header className="mb-9 flex flex-wrap items-end justify-between gap-5 border-b border-[#1B2A22]/15 pb-6 md:mb-12">
           <h1 className="font-display text-5xl font-medium leading-none tracking-[-0.035em] sm:text-6xl">

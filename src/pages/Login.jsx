@@ -104,7 +104,7 @@ function Login() {
   }
 
   return (
-    <main className="min-h-[75vh] bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8">
+    <main className="flex-1 bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8">
       <section className="mx-auto max-w-[500px]">
         <h1 className="mt-4 font-display text-5xl font-medium sm:text-6xl">
           {mode === 'signin' ? 'Welcome back.' : 'Join Plantora.'}

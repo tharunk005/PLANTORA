@@ -81,7 +81,7 @@ function ProductDetail() {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
+      <main className="flex-1 bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
         <p className="mx-auto max-w-[1360px] font-display text-3xl">Gathering the details…</p>
       </main>
     )
@@ -89,7 +89,7 @@ function ProductDetail() {
 
   if (!plant) {
     return (
-      <main className="min-h-[65vh] bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
+      <main className="flex-1 bg-[#F3EFE6] px-5 pt-36 pb-20 text-[#1B2A22] sm:px-8 md:px-10">
         <div className="mx-auto max-w-[1360px]">
           <Link className="font-sans text-[10px] font-medium tracking-[0.16em]" to="/catalog">
             ALL PLANTS
@@ -103,7 +103,7 @@ function ProductDetail() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F3EFE6] px-5 pt-[12.5rem] pb-20 text-[#1B2A22] sm:px-8 md:px-10">
+    <main className="flex-1 bg-[#F3EFE6] px-5 pt-[12.5rem] pb-20 text-[#1B2A22] sm:px-8 md:px-10">
       <div className="mx-auto max-w-[1360px]">
         <Link
           className="mb-6 inline-flex font-sans text-[10px] font-medium tracking-[0.16em] transition-opacity hover:opacity-60"
