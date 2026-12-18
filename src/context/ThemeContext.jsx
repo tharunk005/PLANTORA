@@ -2,19 +2,15 @@ import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { ThemeContext } from './contexts.js'
 
 const THEME_STORAGE_KEY = 'plantora-theme'
+const THEME_SELECTION_KEY = 'plantora-theme-selected'
 
 function getInitialTheme() {
   try {
     const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
-    if (storedTheme === 'light' || storedTheme === 'dark') return storedTheme
+    const wasExplicitlySelected = window.localStorage.getItem(THEME_SELECTION_KEY) === 'true'
+    return storedTheme === 'dark' && wasExplicitlySelected ? 'dark' : 'light'
   } catch (error) {
     console.warn('Plantora could not read the saved theme preference.', error)
-  }
-
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  } catch (error) {
-    console.warn('Plantora could not read the system theme preference.', error)
     return 'light'
   }
 }
@@ -22,6 +18,12 @@ function getInitialTheme() {
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme)
   const toggleTheme = useCallback(() => {
+    try {
+      window.localStorage.setItem(THEME_SELECTION_KEY, 'true')
+    } catch (error) {
+      console.warn('Plantora could not save the explicit theme selection.', error)
+    }
+
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'))
   }, [])
 

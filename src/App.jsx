@@ -18,6 +18,7 @@ import ProductDetail from './pages/ProductDetail.jsx'
 
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 const Checkout = lazy(() => import('./pages/Checkout.jsx'))
+const DesignSystem = lazy(() => import('./pages/DesignSystem.jsx'))
 
 function HomePage() {
   const transitionRef = useRef(null)
@@ -27,16 +28,16 @@ function HomePage() {
     offset: ['start start', 'end end'],
   })
 
-  const scrollHeroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
-  const scrollHeroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.82])
-  const scrollOverlayOpacity = useTransform(scrollYProgress, [0, 1], [0, 0.45])
+  const scrollHeroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.94])
+  const scrollHeroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0.82])
+  const scrollOverlayOpacity = useTransform(scrollYProgress, [0, 0.2], [0, 0.45])
   const heroScale = reduceMotion ? 1 : scrollHeroScale
   const heroOpacity = reduceMotion ? 1 : scrollHeroOpacity
   const overlayOpacity = reduceMotion ? 0 : scrollOverlayOpacity
 
   return (
     <main className="relative min-h-screen font-sans">
-      <section ref={transitionRef} className="relative h-[220vh] w-full">
+      <section ref={transitionRef} className="relative h-[500vh] w-full">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           <motion.div
             className="absolute inset-0 z-0"
@@ -50,13 +51,16 @@ function HomePage() {
             />
           </motion.div>
 
-          <ProductShowcase embedded plant={featuredPlants[0]} revealProgress={scrollYProgress} />
+          {featuredPlants.map((plant, stageIndex) => (
+            <ProductShowcase
+              key={plant.name}
+              plant={plant}
+              revealProgress={scrollYProgress}
+              stageIndex={stageIndex}
+            />
+          ))}
         </div>
       </section>
-
-      {featuredPlants.slice(1).map((plant) => (
-        <ProductShowcase key={plant.name} plant={plant} />
-      ))}
     </main>
   )
 }
@@ -90,14 +94,16 @@ function RequireAdmin({ children }) {
 
 function AppRoutes() {
   const { pathname } = useLocation()
+  const isDesignSystem = pathname === '/design-system'
 
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {!isDesignSystem && <Navbar />}
       <Suspense fallback={<main className="theme-page min-h-[65vh] px-5 pt-36">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/design-system" element={<DesignSystem />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/product/:slug" element={<ProductDetail key={pathname} />} />
           <Route path="/login" element={<Login />} />
@@ -107,8 +113,8 @@ function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      <Footer />
-      <CartDrawer />
+      {!isDesignSystem && <Footer />}
+      {!isDesignSystem && <CartDrawer />}
     </>
   )
 }
