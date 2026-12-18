@@ -1,8 +1,10 @@
 function Hero() {
+  const headline = 'Bring calm home'
+
   return (
     <section
       aria-label="Plantora hero"
-      className="relative isolate h-screen min-h-screen w-full bg-[#e8ebe5]"
+      className="relative isolate h-screen min-h-screen w-full bg-[#e8ebe5] dark:bg-[#141b16]"
     >
       <video
         aria-hidden="true"
@@ -20,24 +22,23 @@ function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-80 bg-gradient-to-t from-black/45 via-black/15 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-80 bg-gradient-to-t from-black/45 via-black/15 to-transparent"
       />
       <h1
-        aria-label="BRING CALM INDOORS."
-        className="absolute bottom-6 left-6 z-[2] flex w-[min(90vw,58%)] items-baseline justify-start whitespace-pre font-normal leading-none text-[#F3EFE6] text-[clamp(1.6rem,4.2vw,4rem)] md:bottom-10 md:left-10"
+        aria-label={headline}
+        className="absolute bottom-6 left-6 z-[3] flex w-[min(90vw,58%)] items-baseline justify-start whitespace-pre font-normal leading-none text-[#F3EFE6] text-[clamp(1.6rem,4.2vw,4rem)] md:bottom-10 md:left-10"
         style={{ fontFamily: '"Roboto Flex", sans-serif' }}
       >
-        {'BRING CALM INDOORS.'.split('').map((char, index, characters) => {
-          const p = index / (characters.length - 1)
-          const t = Math.pow(Math.sin(p * Math.PI), 2)
-          const wght = Math.round(100 + 800 * t)
-          const wdth = Math.round(25 + 125 * t)
+        {headline.split('').map((char, index, characters) => {
+          const position = index / (characters.length - 1)
+          const weight = Math.round(100 + 800 * Math.pow(Math.sin(position * Math.PI), 2))
+          const width = Math.round(25 + 125 * Math.pow(Math.sin(position * Math.PI), 2))
 
           return (
             <span
               aria-hidden="true"
               key={`${char}-${index}`}
-              style={{ fontVariationSettings: `'wght' ${wght}, 'wdth' ${wdth}` }}
+              style={{ fontVariationSettings: `'wght' ${weight}, 'wdth' ${width}` }}
             >
               {char}
             </span>

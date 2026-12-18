@@ -2,12 +2,126 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --page-color: #f3efe6;
+  --surface-color: #fbf9f4;
+  --ink-color: #1b2a22;
+  --muted-color: #667269;
+  --line-color: rgba(27, 42, 34, 0.16);
+}
+
+html.dark {
+  color-scheme: dark;
+  --page-color: #141b16;
+  --surface-color: #202a23;
+  --ink-color: #f3efe6;
+  --muted-color: #bdc8be;
+  --line-color: rgba(243, 239, 230, 0.18);
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--page-color);
+  color: var(--ink-color);
+  transition: background-color 350ms ease, color 350ms ease;
+}
+
+body {
+  min-width: 320px;
+  background-color: var(--page-color);
+  color: var(--ink-color);
+  transition: background-color 350ms ease, color 350ms ease;
+}
+
+.theme-page {
+  min-height: 65vh;
+  background-color: var(--page-color);
+  color: var(--ink-color);
+}
+
+.theme-badge {
+  background-color: #1b2a22;
+  color: #f3efe6;
+}
+
+.dark .theme-badge {
+  background-color: #e2e8de;
+  color: #172019;
+}
+
+.dark [class*="bg-[#F3EFE6]"] {
+  background-color: var(--page-color) !important;
+}
+
+.dark [class~="bg-white/20"],
+.dark [class~="bg-white/25"],
+.dark [class~="bg-white/30"],
+.dark [class~="bg-white/45"],
+.dark [class~="bg-white/50"] {
+  background-color: var(--surface-color) !important;
+}
+
+.dark [class*="bg-[#1B2A22]/"] {
+  background-color: rgba(243, 239, 230, 0.08) !important;
+}
+
+.dark .hero-transition-shade {
+  background-color: #1b2a22 !important;
+}
+
+.dark .cart-backdrop {
+  background-color: rgba(0, 0, 0, 0.58) !important;
+}
+
+.dark [class*="text-[#1B2A22]"] {
+  color: var(--ink-color) !important;
+}
+
+.dark [class*="text-[#1B2A22]/"] {
+  color: var(--muted-color) !important;
+}
+
+.dark [class*="text-[#8A3D32]"] {
+  color: #ef9b8c !important;
+}
+
+.dark [class~="bg-[#1B2A22]"][class*="text-[#F3EFE6]"] {
+  background-color: #dce5d8 !important;
+  color: #172019 !important;
+}
+
+.dark [class*="border-[#1B2A22]"] {
+  border-color: var(--line-color) !important;
+}
+
+.dark [class*="accent-[#1B2A22]"] {
+  accent-color: #b6c8b1;
+}
+
+.dark [class*="focus-visible:outline-[#1B2A22]"] {
+  outline-color: #b6c8b1 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--muted-color);
+  opacity: 0.75;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    transition-duration: 0ms;
+  }
+
+  body {
+    transition-duration: 0ms;
   }
 }

@@ -40,7 +40,7 @@ function CartDrawer() {
     <div className="fixed inset-0 z-50">
       <button
         aria-label="Close cart"
-        className="absolute inset-0 cursor-default bg-[#1B2A22]/35"
+        className="cart-backdrop absolute inset-0 cursor-default bg-[#1B2A22]/35"
         onClick={closeCart}
         type="button"
       />
