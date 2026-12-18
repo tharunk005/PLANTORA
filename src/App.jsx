@@ -18,6 +18,7 @@ import ProductDetail from './pages/ProductDetail.jsx'
 
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 const Checkout = lazy(() => import('./pages/Checkout.jsx'))
+const DesignSystem = lazy(() => import('./pages/DesignSystem.jsx'))
 
 function HomePage() {
   const transitionRef = useRef(null)
@@ -93,14 +94,16 @@ function RequireAdmin({ children }) {
 
 function AppRoutes() {
   const { pathname } = useLocation()
+  const isDesignSystem = pathname === '/design-system'
 
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {!isDesignSystem && <Navbar />}
       <Suspense fallback={<main className="theme-page min-h-[65vh] px-5 pt-36">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/design-system" element={<DesignSystem />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/product/:slug" element={<ProductDetail key={pathname} />} />
           <Route path="/login" element={<Login />} />
@@ -110,8 +113,8 @@ function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      <Footer />
-      <CartDrawer />
+      {!isDesignSystem && <Footer />}
+      {!isDesignSystem && <CartDrawer />}
     </>
   )
 }
