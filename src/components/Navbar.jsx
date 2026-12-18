@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { UserRound, Volume2, VolumeX } from 'lucide-react'
-import { useAuth, useCart } from '../context/hooks.js'
+import { Moon, Sun, UserRound } from 'lucide-react'
+import { useAuth, useCart, useTheme } from '../context/hooks.js'
 
 const links = [
   { label: 'Catalog', to: '/catalog' },
@@ -15,9 +15,9 @@ function Navbar() {
   const navigate = useNavigate()
   const { user, logout } = useAuth()
   const { itemCount, openCart } = useCart()
+  const { theme, toggleTheme } = useTheme()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isFadeHidden, setIsFadeHidden] = useState(false)
-  const [soundEnabled, setSoundEnabled] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const [userMenuError, setUserMenuError] = useState('')
   const { scrollY } = useScroll()
@@ -86,7 +86,7 @@ function Navbar() {
 
       <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
         {links.map(({ label, href, to }) => {
-          if (label === 'Products' && pathname === '/') return null
+          if (label === 'Products' && (pathname === '/' || pathname === '/catalog')) return null
 
           return to ? (
             <Link
@@ -116,9 +116,7 @@ function Navbar() {
           Cart
           {itemCount > 0 && (
             <span
-              className={`absolute -right-3 -top-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 py-0.5 font-sans text-[8px] leading-none ${
-                useDarkText ? 'bg-[#1B2A22] text-[#F3EFE6]' : 'bg-[#F3EFE6] text-[#1B2A22]'
-              }`}
+              className="theme-badge absolute -right-3 -top-2 inline-flex min-w-4 items-center justify-center rounded-full px-1 py-0.5 font-sans text-[8px] leading-none"
             >
               {itemCount}
             </span>
@@ -193,16 +191,16 @@ function Navbar() {
           )}
         </div>
         <button
-          aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
-          aria-pressed={soundEnabled}
+          aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-pressed={theme === 'dark'}
           className="inline-flex size-8 shrink-0 items-center justify-center transition-opacity duration-300 hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:size-10"
-          onClick={() => setSoundEnabled((enabled) => !enabled)}
+          onClick={toggleTheme}
           type="button"
         >
-          {soundEnabled ? (
-            <Volume2 aria-hidden="true" size={19} strokeWidth={1.7} />
+          {theme === 'light' ? (
+            <Moon aria-hidden="true" size={19} strokeWidth={1.7} />
           ) : (
-            <VolumeX aria-hidden="true" size={19} strokeWidth={1.7} />
+            <Sun aria-hidden="true" size={19} strokeWidth={1.7} />
           )}
         </button>
       </div>
