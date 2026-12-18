@@ -1,10 +1,8 @@
-import { useRef } from 'react'
 import {
   motion,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion'
@@ -18,20 +16,30 @@ const accents = [
   { side: 'right', x: '12%', y: '70%', size: 80, rotation: 12, duration: 5 },
 ]
 
-function ProductShowcase({ plant, revealProgress, embedded = false }) {
-  const sectionRef = useRef(null)
+function ProductShowcase({ plant, revealProgress, stageIndex }) {
   const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 90%', 'center 55%'],
-  })
-  const progress = revealProgress ?? scrollYProgress
-  const revealScale = useTransform(progress, [0, 1], [0.92, 1])
-  const revealOpacity = useTransform(progress, [0, 1], [0, 1])
+  const stageStart = stageIndex / 5
+  const stageEnd = (stageIndex + 1) / 5
+  const revealScale = useTransform(revealProgress, [stageStart, stageEnd], [0.92, 1])
+  const revealOpacity = useTransform(revealProgress, [stageStart, stageEnd], [0, 1])
+  const reducedMotionOpacity = useTransform(revealProgress, (progress) =>
+    progress >= stageEnd ? 1 : 0,
+  )
   const revealClipPath = useTransform(
-    progress,
-    [0, 1],
+    revealProgress,
+    [stageStart, stageEnd],
     ['inset(12% 16% 12% 16% round 28px)', 'inset(0% 0% 0% 0% round 0px)'],
+  )
+  const stageDuration = stageEnd - stageStart
+  const activeStart = reduceMotion ? stageEnd : stageStart + stageDuration / 2
+  const activeEnd =
+    stageIndex < 3
+      ? reduceMotion
+        ? stageEnd + stageDuration
+        : stageEnd + stageDuration / 2
+      : 1.01
+  const pointerEvents = useTransform(revealProgress, (progress) =>
+    progress >= activeStart && progress < activeEnd ? 'auto' : 'none',
   )
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -65,20 +73,17 @@ function ProductShowcase({ plant, revealProgress, embedded = false }) {
 
   const revealStyle = {
     scale: reduceMotion ? 1 : revealScale,
-    opacity: reduceMotion ? 1 : revealOpacity,
+    opacity: reduceMotion ? reducedMotionOpacity : revealOpacity,
     clipPath: reduceMotion ? 'inset(0% 0% 0% 0% round 0px)' : revealClipPath,
   }
-  const sectionClass = embedded
-    ? 'absolute inset-0 h-full w-full'
-    : 'relative h-screen min-h-[600px] w-full'
 
   return (
-    <section
+    <motion.section
       aria-label={`${plant.name} plant`}
-      className={`${sectionClass} overflow-hidden`}
+      className="absolute inset-0 overflow-hidden"
       onPointerLeave={resetPointer}
       onPointerMove={handlePointerMove}
-      ref={sectionRef}
+      style={{ pointerEvents, zIndex: stageIndex + 1 }}
     >
       <motion.div className="absolute inset-0" style={{ ...revealStyle, backgroundColor: plant.backdrop }}>
         <div aria-hidden="true" className="absolute inset-0 bg-black/0 dark:bg-black/30" />
@@ -146,7 +151,7 @@ function ProductShowcase({ plant, revealProgress, embedded = false }) {
           SHOP NOW
         </Link>
       </motion.div>
-    </section>
+    </motion.section>
   )
 }
 

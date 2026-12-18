@@ -27,16 +27,16 @@ function HomePage() {
     offset: ['start start', 'end end'],
   })
 
-  const scrollHeroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
-  const scrollHeroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.82])
-  const scrollOverlayOpacity = useTransform(scrollYProgress, [0, 1], [0, 0.45])
+  const scrollHeroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.94])
+  const scrollHeroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0.82])
+  const scrollOverlayOpacity = useTransform(scrollYProgress, [0, 0.2], [0, 0.45])
   const heroScale = reduceMotion ? 1 : scrollHeroScale
   const heroOpacity = reduceMotion ? 1 : scrollHeroOpacity
   const overlayOpacity = reduceMotion ? 0 : scrollOverlayOpacity
 
   return (
     <main className="relative min-h-screen font-sans">
-      <section ref={transitionRef} className="relative h-[220vh] w-full">
+      <section ref={transitionRef} className="relative h-[500vh] w-full">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           <motion.div
             className="absolute inset-0 z-0"
@@ -50,13 +50,16 @@ function HomePage() {
             />
           </motion.div>
 
-          <ProductShowcase embedded plant={featuredPlants[0]} revealProgress={scrollYProgress} />
+          {featuredPlants.map((plant, stageIndex) => (
+            <ProductShowcase
+              key={plant.name}
+              plant={plant}
+              revealProgress={scrollYProgress}
+              stageIndex={stageIndex}
+            />
+          ))}
         </div>
       </section>
-
-      {featuredPlants.slice(1).map((plant) => (
-        <ProductShowcase key={plant.name} plant={plant} />
-      ))}
     </main>
   )
 }
