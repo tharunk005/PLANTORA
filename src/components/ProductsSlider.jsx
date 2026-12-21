@@ -41,6 +41,9 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
   const pointerEvents = useTransform(revealProgress, (progress) =>
     progress >= activeStart && progress < activeEnd ? 'auto' : 'none',
   )
+  const visibility = useTransform(revealProgress, (progress) =>
+    progress <= stageStart ? 'hidden' : 'visible',
+  )
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
   const smoothX = useSpring(mouseX, { damping: 22, mass: 0.6, stiffness: 140 })
@@ -52,7 +55,11 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
   const imageTransform = useMotionTemplate`perspective(900px) translateX(${imageX}px) translateY(${imageY}px) rotateX(${imageRotateX}deg) rotateY(${imageRotateY}deg)`
 
   const handlePointerMove = (event) => {
-    if (reduceMotion || event.pointerType === 'touch' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (
+      reduceMotion ||
+      event.pointerType === 'touch' ||
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
       mouseX.set(0)
       mouseY.set(0)
       return
@@ -75,6 +82,7 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
     scale: reduceMotion ? 1 : revealScale,
     opacity: reduceMotion ? reducedMotionOpacity : revealOpacity,
     clipPath: reduceMotion ? 'inset(0% 0% 0% 0% round 0px)' : revealClipPath,
+    visibility,
   }
 
   return (
@@ -85,7 +93,11 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
       onPointerMove={handlePointerMove}
       style={{ pointerEvents, zIndex: stageIndex + 1 }}
     >
-      <motion.div className="absolute inset-0" style={{ ...revealStyle, backgroundColor: plant.backdrop }}>
+      <motion.div
+        className="absolute inset-0"
+        initial={{ opacity: 0, visibility: 'hidden' }}
+        style={{ ...revealStyle, backgroundColor: plant.backdrop }}
+      >
         <div aria-hidden="true" className="absolute inset-0 bg-black/0 dark:bg-black/30" />
 
         <div
@@ -99,7 +111,8 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
           aria-hidden="true"
           className="absolute bottom-[8%] left-1/2 z-[2] h-12 w-[min(48vw,380px)] -translate-x-1/2 rounded-[50%] blur-2xl"
           style={{
-            background: 'radial-gradient(ellipse at center, rgba(27,42,34,0.22) 0%, rgba(27,42,34,0.07) 42%, transparent 72%)',
+            background:
+              'radial-gradient(ellipse at center, rgba(27,42,34,0.22) 0%, rgba(27,42,34,0.07) 42%, transparent 72%)',
           }}
         />
 
@@ -109,7 +122,11 @@ function ProductShowcase({ plant, revealProgress, stageIndex }) {
           return (
             <motion.div
               aria-hidden="true"
-              animate={reduceMotion ? undefined : { y: [-6, 6], rotate: [accent.rotation - 3, accent.rotation + 3] }}
+              animate={
+                reduceMotion
+                  ? undefined
+                  : { y: [-6, 6], rotate: [accent.rotation - 3, accent.rotation + 3] }
+              }
               className="absolute z-[3]"
               key={`${plant.name}-accent-${index}`}
               style={{
