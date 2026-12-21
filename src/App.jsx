@@ -31,13 +31,11 @@ function HomePage() {
 
   const scrollHeroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.94])
   const scrollHeroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0.82])
-  const scrollOverlayOpacity = useTransform(scrollYProgress, [0, 0.2], [0, 0.45])
   const heroScale = reduceMotion ? 1 : scrollHeroScale
   const heroOpacity = reduceMotion ? 1 : scrollHeroOpacity
-  const overlayOpacity = reduceMotion ? 0 : scrollOverlayOpacity
 
   return (
-    <main className="relative flex-1 font-sans">
+    <main className="relative min-h-screen font-sans">
       <section ref={transitionRef} className="relative h-[500vh] w-full">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           <motion.div
@@ -45,11 +43,6 @@ function HomePage() {
             style={{ scale: heroScale, opacity: heroOpacity }}
           >
             <Hero />
-            <motion.div
-              aria-hidden="true"
-              className="hero-transition-shade pointer-events-none absolute inset-0 z-[3] bg-[#1B2A22]"
-              style={{ opacity: overlayOpacity }}
-            />
           </motion.div>
 
           {featuredPlants.map((plant, stageIndex) => (
@@ -79,7 +72,7 @@ function ScrollToTop() {
 function RequireUser({ children }) {
   const { user, isLoading } = useAuth()
   if (isLoading) {
-    return <main className="theme-page flex-1 px-5 pt-36">Checking your account…</main>
+    return <main className="theme-page min-h-[65vh] px-5 pt-36">Checking your account…</main>
   }
   return user ? children : <Navigate replace to="/login" />
 }
@@ -87,7 +80,7 @@ function RequireUser({ children }) {
 function RequireAdmin({ children }) {
   const { user, isLoading } = useAuth()
   if (isLoading) {
-    return <main className="theme-page flex-1 px-5 pt-36">Checking your account…</main>
+    return <main className="theme-page min-h-[65vh] px-5 pt-36">Checking your account…</main>
   }
   if (!user) return <Navigate replace to="/login" />
   return user.role === 'admin' ? children : <Navigate replace to="/account" />
@@ -98,10 +91,10 @@ function AppRoutes() {
   const isDesignSystem = pathname === '/design-system'
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <>
       <ScrollToTop />
       {!isDesignSystem && <Navbar />}
-      <Suspense fallback={<main className="theme-page flex-1 px-5 pt-36">Loading page…</main>}>
+      <Suspense fallback={<main className="theme-page min-h-[65vh] px-5 pt-36">Loading page…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
@@ -115,9 +108,9 @@ function AppRoutes() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      <Footer />
+      {!isDesignSystem && <Footer />}
       {!isDesignSystem && <CartDrawer />}
-    </div>
+    </>
   )
 }
 
@@ -135,4 +128,3 @@ function App() {
   )
 }
 
-export default App
